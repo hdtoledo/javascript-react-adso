@@ -21,6 +21,10 @@
               cardBg: '#F8FAFC'
             }
           },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace']
+          },
           screens: {
             'xs': '420px'
           }
@@ -270,28 +274,6 @@ Your branch is up to date with 'origin/main'.<br>
       }
     }
 
-  </script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sena: {
-              green: '#39A900',
-              darkGreen: '#2e8600',
-              navy: '#0B1528',
-              slate: '#1E293B',
-              border: '#E2E8F0',
-              cardBg: '#F8FAFC'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace']
-          }
-        }
-      }
-    }
   </script>
 
   <!-- Google Fonts & Iconos Lucide & JSZip -->
@@ -2120,6 +2102,10 @@ referencia...</div>
                   <span class="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1.5 shrink-0"></span>
                   <div><strong>3. Desestructuración en argumentos:</strong> En React, los componentes reciben las props directamente en los parámetros de la función.</div>
                 </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                  <div><strong>4. Optional Chaining (<code class="font-mono">?.</code>) y Nullish Coalescing (<code class="font-mono">??</code> vs <code class="font-mono">||</code>):</strong> Si un dato numérico puede ser <code class="font-mono font-bold">0</code> (ej. <code class="font-mono">stock = 0</code>), usa <code class="text-amber-800 font-mono bg-white px-1 rounded border border-slate-200">stock ?? 10</code> en lugar de <code class="font-mono">||</code> para respetar el cero, y <code class="text-amber-800 font-mono bg-white px-1 rounded border border-slate-200">usuario?.contacto?.email</code> para leer datos anidados seguros.</div>
+                </li>
               </ul>
             </div>
           </div>
@@ -2416,8 +2402,9 @@ const eliminar = (carrito, id) => carrito.filter(item => item.id !== id);</code>
                 <li>✔️ No poseen su propio <code class="font-mono">this</code> (heredan el contexto léxico).</li>
               </ul>
             </div>
-            <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900">
-              <strong>Ojo en React:</strong> <code class="font-mono">&lt;button onClick={hacerAlgo}&gt;</code> pasa la referencia. Si necesitas pasar argumentos, usa flecha: <code class="font-mono">&lt;button onClick={() =&gt; eliminar(id)}&gt;</code>.
+            <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 space-y-1.5">
+              <div><strong>1. Eventos en JSX:</strong> <code class="font-mono">&lt;button onClick={hacerAlgo}&gt;</code> pasa la referencia. Si necesitas pasar argumentos, usa flecha: <code class="font-mono">&lt;button onClick={() =&gt; eliminar(id)}&gt;</code>.</div>
+              <div><strong>2. Updater Function en useState:</strong> Para evitar bugs de <em>Stale Closure</em> al actualizar sobre el valor anterior, usa una arrow function: <code class="font-mono font-bold text-emerald-800">setContador(prev =&gt; prev + 1)</code>.</div>
             </div>
           </div>
 
@@ -2501,8 +2488,9 @@ const crearAprendiz = (id, nombre) => ({
                 <p class="text-xs text-slate-600">Devuelve un subconjunto con los elementos que cumplan una condición booleana.</p>
               </div>
             </div>
-            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900">
-              ⭐ <strong>La Prop "key":</strong> Cuando mapees elementos en React, cada elemento raíz debe llevar <code class="font-mono">key={item.id}</code> para que el algoritmo de reconciliación de React no redibuje el DOM innecesariamente.
+            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1.5">
+              <div>⭐ <strong>La Prop "key":</strong> Cuando mapees elementos en React, cada elemento raíz debe llevar <code class="font-mono">key={item.id}</code> para que el algoritmo de reconciliación de React no redibuje el DOM innecesariamente.</div>
+              <div>⚠️ <strong>Trampa del <code class="font-mono">0</code> en JSX con <code class="font-mono">&amp;&amp;</code> y <code class="font-mono">.sort()</code>:</strong> En JSX, <code class="font-mono text-rose-700">{p.stock &amp;&amp; &lt;Badge /&gt;}</code> imprime un <code class="font-mono font-bold">0</code> en pantalla cuando <code class="font-mono">stock === 0</code>; usa siempre <code class="font-mono text-emerald-800 font-bold">{p.stock &gt; 0 &amp;&amp; &lt;Badge /&gt;}</code>. Y para ordenar sin mutar el estado, usa <code class="font-mono">[...lista].sort()</code> o <code class="font-mono">lista.toSorted()</code>.</div>
             </div>
           </div>
 
@@ -2782,9 +2770,10 @@ console.log('4. Fin');
             <p>
               Toda interacción con bases de datos o servicios externos en la nube toma tiempo. Con <code>async/await</code> escribimos código asíncrono que se lee secuencialmente como sincrónico.
             </p>
-            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg text-xs text-red-900 space-y-1">
-              <span class="font-bold">❌ Nunca olvides el bloque try / catch:</span>
-              <p>Si la red se cae o el servidor devuelve error 500 y no hay catch, la aplicación en React se congela o lanza una excepción fatal no controlada.</p>
+            <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg text-xs text-red-900 space-y-1.5">
+              <span class="font-bold block">❌ Nunca olvides try / catch ni pongas async directo en useEffect:</span>
+              <p>1. Si la red se cae o el servidor devuelve error 500 y no hay <code>catch</code>, la aplicación en React se congela.</p>
+              <p>2. En React <strong>jamás escribas</strong> <code>useEffect(async () =&gt; ...)</code> directamente. Crea una función <code>async</code> adentro del efecto y cancela peticiones con <code>AbortController</code>.</p>
             </div>
             <p class="text-xs text-slate-600">
               En el <strong>Reto 5</strong> implementamos un <em>Pipeline Seguro con Fallback</em>: si la API falla, la función devuelve datos seguros por defecto y no rompe el flujo del cliente.
@@ -3391,15 +3380,43 @@ git push -u origin main</code></pre>
     const btnStartLesson = document.getElementById('btn-start-lesson');
     if (btnStartLesson) btnStartLesson.addEventListener('click', () => irDiapositiva(2));
 
-    // Atajos de teclado en aula (Flechas y Espacio)
+    // Modal de ayuda y atajos de teclado en aula (Flechas, Espacio, F, M, T, Esc)
+    const helpModal = document.getElementById('help-modal');
+    const btnHelp = document.getElementById('btn-help');
+    const btnCloseHelp = document.getElementById('btn-close-help');
+    const btnCloseHelpConfirm = document.getElementById('btn-close-help-confirm');
+    function toggleHelpModal(show) {
+      if (!helpModal) return;
+      if (show) {
+        helpModal.classList.remove('hidden');
+        helpModal.classList.add('flex');
+      } else {
+        helpModal.classList.add('hidden');
+        helpModal.classList.remove('flex');
+      }
+    }
+    if (btnHelp) btnHelp.addEventListener('click', () => toggleHelpModal(true));
+    if (btnCloseHelp) btnCloseHelp.addEventListener('click', () => toggleHelpModal(false));
+    if (btnCloseHelpConfirm) btnCloseHelpConfirm.addEventListener('click', () => toggleHelpModal(false));
+
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        if (e.key === ' ') e.preventDefault();
         irDiapositiva(currentSlide + 1);
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         irDiapositiva(currentSlide - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      } else if (e.key === 'm' || e.key === 'M') {
+        const isOpen = slideDrawer && !slideDrawer.classList.contains('hidden');
+        toggleDrawer(!isOpen);
+      } else if (e.key === 't' || e.key === 'T') {
+        btnTimerToggle?.click();
       } else if (e.key === 'Escape') {
-        irDiapositiva(1);
+        toggleHelpModal(false);
+        toggleDrawer(false);
       }
     });
 
@@ -3687,11 +3704,15 @@ git push -u origin main</code></pre>
 
       // README.md
       zip.file("README.md", `# Taller ADSO 3314621 - JavaScript Moderno hacia React + Vite
-SENA CADPH Garzón
+SENA Regional Huila · CADPH Garzón
 
-Ejecuta en tu terminal:
-npm test
-npm run validate
+## Comandos de Validación en VS Code
+1. Ejecutar pruebas unitarias:
+   npm test
+2. Ejecutar modo centinela (se actualiza al guardar Ctrl + S):
+   npm run test:watch
+3. Ejecutar validador visual SENA:
+   npm run validate
 `);
 
       // package.json
@@ -3706,62 +3727,18 @@ npm run validate
         }
       }, null, 2));
 
-      // Archivos de retos con TODOs
+      // Archivos de retos con instrucciones detalladas (sin resolver)
       const retosFolder = zip.folder("retos");
-      retosFolder.file("reto1-destructuring.js", `export function procesarPerfilUsuario(usuario) {
-  // TODO: Retorna { nombreCompleto, cargo, correo, activo } usando desestructuración
-}
-export function formatearTarjetaProducto({ id, titulo, precio = 0, stock = 0, categoria = "General" } = {}) {
-  // TODO: "[#ID] TITULO - $PRECIO (Stock: STOCK unid.) - Categoria: CATEGORIA"
-}
-export function desempaquetarTupla(tuplaEstado) {
-  // TODO: Retorna { principal, secundario, resto }
-}
-`);
+      retosFolder.file("reto1-destructuring.js", "/**\n * ============================================================================\n * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila\n * Programa: ADSO Ficha 3314621\n * RETO 1: Desestructuración Limpia y Valores por Defecto (Fundamentos de Props)\n * ============================================================================\n */\n\nexport function procesarPerfilUsuario(usuario) {\n  // TODO 1.1: Usa desestructuración limpia sobre 'usuario' (maneja usuario || {} por seguridad) para extraer:\n  // - 'name' renombrado a 'nombreCompleto'\n  // - 'role' renombrado a 'cargo' (si no viene, asignar por defecto \"Aprendiz ADSO\")\n  // - 'email' extraído de 'contacto.email' renombrado a 'correo' (si no existe, \"sin-correo@sena.edu.co\")\n  // - 'active' renombrado a 'activo' (por defecto true)\n  // Retorna: { nombreCompleto, cargo, correo, activo }\n}\n\nexport function formatearTarjetaProducto(props = {}) {\n  // TODO 1.2: Desestructura { id, titulo, precio = 0, stock = 0, categoria = \"General\" }\n  // Retorna un string con el formato exacto:\n  // \"[#ID] TITULO - $PRECIO (Stock: STOCK unid.) - Categoria: CATEGORIA\"\n}\n\nexport function desempaquetarTupla(tuplaEstado) {\n  // TODO 1.3: Usa desestructuración de arreglos y el operador rest (...)\n  // para obtener el primer elemento como 'principal', el segundo como 'secundario'\n  // y todos los demás en un arreglo llamado 'resto'.\n  // Retorna: { principal, secundario, resto }\n}\n\nexport function normalizarPerfil(aprendiz = {}) {\n  // TODO 1.4 (Opcional Lección 03): Desestructura { nombre, correo: email, ficha = 3314621, ...habilidades }\n  // Retorna: { nombre, email, ficha, habilidades }\n}\n");
+      retosFolder.file("reto2-spread-inmutabilidad.js", "/**\n * ============================================================================\n * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila\n * Programa: ADSO Ficha 3314621\n * RETO 2: Inmutabilidad con Spread Operator (...)\n * ============================================================================\n */\n\nexport function agregarAlCarritoInmutable(carritoOriginal, nuevoProducto) {\n  // TODO 2.1: Retorna un NUEVO arreglo con 'nuevoProducto' agregado al final SIN usar .push()\n}\n\nexport function actualizarPerfilInmutable(estadoActual, cambios) {\n  // TODO 2.2: Retorna un NUEVO objeto combinando estadoActual y cambios sin mutar el original.\n  // Importante: Asegúrate también de clonar profundamente el sub-objeto 'configuracion':\n  // configuracion: { ...(estadoActual?.configuracion || {}), ...(cambios?.configuracion || {}) }\n}\n\nexport function eliminarItemInmutable(items, idEliminar) {\n  // TODO 2.3: Retorna un nuevo arreglo sin el elemento cuyo 'id' sea igual a 'idEliminar' (usa .filter)\n}\n\nexport function actualizarCantidadItem(items, id, nuevaCantidad) {\n  // TODO 2.4: Retorna un nuevo arreglo actualizando únicamente la propiedad 'cantidad'\n  // del item cuyo 'id' coincida (usa .map y spread { ...item, cantidad: nuevaCantidad })\n}\n");
+      retosFolder.file("reto3-arrays-react.js", "/**\n * ============================================================================\n * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila\n * Programa: ADSO Ficha 3314621\n * RETO 3: Métodos Puros de Arreglos (.map, .filter) para Listas en React\n * ============================================================================\n */\n\nexport function generarTarjetasAprendices(aprendices) {\n  // TODO 3.1: Usa .map() para transformar cada aprendiz en un objeto con:\n  // - key: `apr-${a.id}`\n  // - etiqueta: `${a.nombre} (${a.ficha})`\n  // - estado: a.promedio >= 3.5 ? \"APROBADO\" : \"EN REFUERZO\"\n  // - puntaje: a.promedio\n}\n\nexport function filtrarCatalogo(inventario, filtros = {}) {\n  // TODO 3.2: Usa .filter() para retornar los productos que cumplan los filtros activos:\n  // - Si filtros.soloDisponibles es true: p.stock > 0\n  // - Si filtros.categoria existe: p.categoria === filtros.categoria\n  // - Si filtros.precioMaximo es número: p.precio <= filtros.precioMaximo\n  // - Si filtros.busqueda existe: p.nombre.toLowerCase().includes(filtros.busqueda.toLowerCase())\n}\n\nexport function obtenerCategoriasUnicas(productos) {\n  // TODO 3.3: Extrae las categorías con .map(p => p.categoria), elimina duplicados con Set\n  // y retorna un nuevo arreglo ordenado alfabéticamente con .sort()\n}\n");
+      retosFolder.file("reto4-reduce-inventario.js", "/**\n * ============================================================================\n * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila\n * Programa: ADSO Ficha 3314621\n * RETO 4: Acumuladores Complejos con .reduce() (Base de useReducer)\n * ============================================================================\n */\n\nexport function calcularBalancePedido(items, tasaIva = 0.19) {\n  // TODO 4.1: Usa .reduce() sobre 'items' (cada item tiene { precio, cantidad, descuento })\n  // para calcular y retornar un objeto con:\n  // - subtotalBruto: suma de (precio * cantidad)\n  // - totalDescuentos: suma de (precio * cantidad) * (descuento ?? 0)\n  // - baseGravable: subtotalBruto - totalDescuentos\n  // - ivaCalculado: Math.round(baseGravable * tasaIva)\n  // - totalNeto: baseGravable + ivaCalculado\n  // - cantidadTotalUnidades: suma de todas las cantidades\n}\n\nexport function procesarMovimientosCaja(movimientos) {\n  // TODO 4.2: Usa .reduce() para clasificar cada movimiento según mov.tipo ('INGRESO' o 'EGRESO')\n  // Retorna: { ingresos: [...], egresos: [...], saldoTotal: numero }\n}\n");
+      retosFolder.file("reto5-asincronia-pipeline.js", "/**\n * ============================================================================\n * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila\n * Programa: ADSO Ficha 3314621\n * RETO 5: Asincronía, Promesas, Async/Await y Pipelines de Datos\n * ============================================================================\n */\n\nexport function simularLlamadaApi(payload, { debeFallar = false, latencia = 50 } = {}) {\n  // TODO 5.1: Retorna una nueva Promise((resolve, reject) => ...) con setTimeout de 'latencia' ms:\n  // - Si debeFallar es true: reject(new Error(\"Error 500: Fallo de conexión con el servidor SENA\"))\n  // - Si debeFallar es false: resolve({ status: 200, data: payload, timestamp: Date.now() })\n}\n\nexport async function ejecutarPipelineSeguro(fetcherAsync, valorPorDefecto = []) {\n  // TODO 5.2: Ejecuta await fetcherAsync() dentro de un bloque try / catch:\n  // - En try: retorna { exito: true, datos: respuesta.data, error: null }\n  // - En catch(err): retorna { exito: false, datos: valorPorDefecto, error: err.message }\n}\n\nexport async function sincronizarMultiplesFuentes(listaPromesas) {\n  // TODO 5.3: Usa await Promise.allSettled(listaPromesas) y retorna:\n  // { exitosos: [valores de las promesas 'fulfilled'], fallidos: [mensajes reason.message de las 'rejected'] }\n}\n");
 
-      retosFolder.file("reto2-spread-inmutabilidad.js", `export function agregarAlCarritoInmutable(carrito, nuevo) {
-  // TODO: [...carrito, nuevo]
-}
-export function actualizarPerfilInmutable(estado, cambios) {
-  // TODO: spread
-}
-export function eliminarItemInmutable(items, id) {
-  // TODO: filter
-}
-export function actualizarCantidadItem(items, id, cant) {
-  // TODO: map
-}
-`);
-
-      retosFolder.file("reto3-arrays-react.js", `export function generarTarjetasAprendices(aprendices) {
-  // TODO: map
-}
-export function filtrarCatalogo(inv, filtros) {
-  // TODO: filter
-}
-export function obtenerCategoriasUnicas(prods) {
-  // TODO: Set + sort
-}
-`);
-
-      retosFolder.file("reto4-reduce-inventario.js", `export function calcularBalancePedido(items, tasaIva = 0.19) {
-  // TODO: reduce
-}
-export function procesarMovimientosCaja(movs) {
-  // TODO: reduce
-}
-`);
-
-      retosFolder.file("reto5-asincronia-pipeline.js", `export function simularLlamadaApi(payload, opts) {
-  return new Promise((res, rej) => setTimeout(res, 50, { status: 200, data: payload }));
-}
-export async function ejecutarPipelineSeguro(fetcher, fallback) {
-  // TODO: try/catch
-}
-export async function sincronizarMultiplesFuentes(promesas) {
-  // TODO: Promise.allSettled
-}
-`);
+      // Carpeta test/ con la suite completa de 20 pruebas y el validador CLI
+      const testFolder = zip.folder("test");
+      testFolder.file("validador.test.js", "import test from 'node:test';\nimport assert from 'node:assert/strict';\n\nimport {\n  procesarPerfilUsuario,\n  formatearTarjetaProducto,\n  desempaquetarTupla\n} from '../retos/reto1-destructuring.js';\n\nimport {\n  agregarAlCarritoInmutable,\n  actualizarPerfilInmutable,\n  eliminarItemInmutable,\n  actualizarCantidadItem\n} from '../retos/reto2-spread-inmutabilidad.js';\n\nimport {\n  generarTarjetasAprendices,\n  filtrarCatalogo,\n  obtenerCategoriasUnicas\n} from '../retos/reto3-arrays-react.js';\n\nimport {\n  calcularBalancePedido,\n  procesarMovimientosCaja\n} from '../retos/reto4-reduce-inventario.js';\n\nimport {\n  simularLlamadaApi,\n  ejecutarPipelineSeguro,\n  sincronizarMultiplesFuentes\n} from '../retos/reto5-asincronia-pipeline.js';\n\n// ============================================================================\n// SUITE 1: DESESTRUCTURACIÓN Y PROPS\n// ============================================================================\ntest('🟢 RETO 1: Desestructuración y Valores por Defecto (Props)', async (t) => {\n  await t.test('1.1 Procesa perfil de usuario renombrando y aplicando valores por defecto', () => {\n    const res1 = procesarPerfilUsuario({\n      name: \"Valentina Plazas\",\n      contacto: { email: \"valen@sena.edu.co\" }\n    });\n    assert.deepEqual(res1, {\n      nombreCompleto: \"Valentina Plazas\",\n      cargo: \"Aprendiz ADSO\",\n      correo: \"valen@sena.edu.co\",\n      activo: true\n    });\n\n    const res2 = procesarPerfilUsuario({\n      name: \"Héctor Toledo\",\n      role: \"Instructor\",\n      active: false\n    });\n    assert.deepEqual(res2, {\n      nombreCompleto: \"Héctor Toledo\",\n      cargo: \"Instructor\",\n      correo: \"sin-correo@sena.edu.co\",\n      activo: false\n    });\n  });\n\n  await t.test('1.2 Formatea tarjeta de producto con desestructuración en parámetros', () => {\n    const texto = formatearTarjetaProducto({ id: 10, titulo: \"Café Especial Huila\", precio: 28000, stock: 15, categoria: \"Agroindustria\" });\n    assert.equal(texto, \"[#10] Café Especial Huila - $28000 (Stock: 15 unid.) - Categoria: Agroindustria\");\n\n    const textoDefecto = formatearTarjetaProducto({ id: 99, titulo: \"Kit Semillas\" });\n    assert.equal(textoDefecto, \"[#99] Kit Semillas - $0 (Stock: 0 unid.) - Categoria: General\");\n  });\n\n  await t.test('1.3 Desempaqueta tupla de estado usando operador rest (...)', () => {\n    const resultado = desempaquetarTupla([\"valorEstado\", \"funcionSetter\", \"meta1\", \"meta2\"]);\n    assert.deepEqual(resultado, {\n      principal: \"valorEstado\",\n      secundario: \"funcionSetter\",\n      resto: [\"meta1\", \"meta2\"]\n    });\n  });\n});\n\n// ============================================================================\n// SUITE 2: INMUTABILIDAD Y SPREAD OPERATOR\n// ============================================================================\ntest('🟢 RETO 2: Inmutabilidad y Spread Operator (El corazón de useState)', async (t) => {\n  await t.test('2.1 Agrega producto al carrito retornando una NUEVA referencia en memoria', () => {\n    const original = [{ id: 1, nombre: \"Teclado\", precio: 80000 }];\n    const copiaCongelada = structuredClone(original);\n    const nuevo = { id: 2, nombre: \"Mouse\", precio: 45000 };\n\n    const resultado = agregarAlCarritoInmutable(original, nuevo);\n\n    assert.notEqual(resultado, original, \"ERROR: Retornaste la misma referencia de memoria (¿usaste .push?)\");\n    assert.deepEqual(original, copiaCongelada, \"ERROR: Mutaste el arreglo original\");\n    assert.equal(resultado.length, 2);\n    assert.deepEqual(resultado[1], nuevo);\n  });\n\n  await t.test('2.2 Actualiza perfil inmutablemente preservando propiedades no tocadas', () => {\n    const estadoInicial = {\n      id: 50,\n      nombre: \"Carlos\",\n      ficha: \"3314621\",\n      configuracion: { tema: \"claro\", notificaciones: true }\n    };\n    const resultado = actualizarPerfilInmutable(estadoInicial, {\n      nombre: \"Carlos Andrés\",\n      configuracion: { tema: \"oscuro\" }\n    });\n\n    assert.notEqual(resultado, estadoInicial);\n    assert.equal(estadoInicial.nombre, \"Carlos\", \"El estado original fue mutado\");\n    assert.equal(resultado.nombre, \"Carlos Andrés\");\n    assert.equal(resultado.configuracion.tema, \"oscuro\");\n    assert.equal(resultado.configuracion.notificaciones, true);\n  });\n\n  await t.test('2.3 Elimina item por ID sin mutar la lista original', () => {\n    const lista = [{ id: 1 }, { id: 2 }, { id: 3 }];\n    const resultado = eliminarItemInmutable(lista, 2);\n\n    assert.notEqual(resultado, lista);\n    assert.equal(lista.length, 3, \"La lista original cambió de tamaño\");\n    assert.deepEqual(resultado, [{ id: 1 }, { id: 3 }]);\n  });\n\n  await t.test('2.4 Actualiza cantidad de un item específico de manera inmutable', () => {\n    const items = [\n      { id: 10, nombre: \"Monitor\", cantidad: 1 },\n      { id: 20, nombre: \"Cable HDMI\", cantidad: 2 }\n    ];\n    const resultado = actualizarCantidadItem(items, 20, 5);\n\n    assert.notEqual(resultado, items);\n    assert.equal(items[1].cantidad, 2, \"El objeto interno original fue mutado\");\n    assert.equal(resultado[1].cantidad, 5);\n    assert.equal(resultado[0], items[0], \"El item que no cambió debería conservar su referencia\");\n  });\n});\n\n// ============================================================================\n// SUITE 3: MÉTODOS PUROS DE ARREGLOS (.map y .filter)\n// ============================================================================\ntest('🟢 RETO 3: Transformación con .map() y .filter() (Renderizado de Listas)', async (t) => {\n  await t.test('3.1 Genera tarjetas de aprendices con su key y estado académico', () => {\n    const aprendices = [\n      { id: 1, nombre: \"Ana\", ficha: \"3314621\", promedio: 4.5 },\n      { id: 2, nombre: \"Luis\", ficha: \"3314621\", promedio: 3.1 }\n    ];\n    const tarjetas = generarTarjetasAprendices(aprendices);\n\n    assert.deepEqual(tarjetas, [\n      { key: \"apr-1\", etiqueta: \"Ana (3314621)\", estado: \"APROBADO\", puntaje: 4.5 },\n      { key: \"apr-2\", etiqueta: \"Luis (3314621)\", estado: \"EN REFUERZO\", puntaje: 3.1 }\n    ]);\n  });\n\n  await t.test('3.2 Filtra catálogo combinando criterios de stock, categoría, precio y búsqueda', () => {\n    const catalogo = [\n      { id: 1, nombre: \"Café Orgánico Garzón\", categoria: \"Café\", precio: 32000, stock: 10 },\n      { id: 2, nombre: \"Café Premium Reserva\", categoria: \"Café\", precio: 55000, stock: 0 },\n      { id: 3, nombre: \"Fertilizante Eco\", categoria: \"Insumos\", precio: 40000, stock: 8 },\n      { id: 4, nombre: \"Café Molido Tradicional\", categoria: \"Café\", precio: 18000, stock: 25 }\n    ];\n\n    const filtrados = filtrarCatalogo(catalogo, {\n      soloDisponibles: true,\n      categoria: \"Café\",\n      precioMaximo: 35000,\n      busqueda: \"garzón\"\n    });\n\n    assert.equal(filtrados.length, 1);\n    assert.equal(filtrados[0].id, 1);\n  });\n\n  await t.test('3.3 Obtiene arreglo de categorías únicas ordenadas alfabéticamente', () => {\n    const productos = [\n      { categoria: \"Tecnología\" },\n      { categoria: \"Agro\" },\n      { categoria: \"Tecnología\" },\n      { categoria: \"Café\" }\n    ];\n    assert.deepEqual(obtenerCategoriasUnicas(productos), [\"Agro\", \"Café\", \"Tecnología\"]);\n  });\n});\n\n// ============================================================================\n// SUITE 4: REDUCE E INVENTARIOS\n// ============================================================================\ntest('🟢 RETO 4: Acumuladores Complejos con .reduce()', async (t) => {\n  await t.test('4.1 Calcula balance financiero completo con descuentos e IVA', () => {\n    const pedido = [\n      { nombre: \"Portátil\", precio: 2000000, cantidad: 1, descuento: 0.10 }, // Bruto 2.000.000, Desc 200.000\n      { nombre: \"Mouse\", precio: 100000, cantidad: 2, descuento: 0 }        // Bruto 200.000, Desc 0\n    ];\n    const balance = calcularBalancePedido(pedido, 0.19);\n\n    assert.deepEqual(balance, {\n      subtotalBruto: 2200000,\n      totalDescuentos: 200000,\n      baseGravable: 2000000,\n      ivaCalculado: 380000,\n      totalNeto: 2380000,\n      cantidadTotalUnidades: 3\n    });\n  });\n\n  await t.test('4.2 Clasifica movimientos de caja y calcula saldo total', () => {\n    const movs = [\n      { id: 1, tipo: \"INGRESO\", monto: 500000 },\n      { id: 2, tipo: \"EGRESO\", monto: 120000 },\n      { id: 3, tipo: \"INGRESO\", monto: 300000 }\n    ];\n    const arqueo = procesarMovimientosCaja(movs);\n\n    assert.equal(arqueo.ingresos.length, 2);\n    assert.equal(arqueo.egresos.length, 1);\n    assert.equal(arqueo.saldoTotal, 680000);\n  });\n});\n\n// ============================================================================\n// SUITE 5: ASINCRONÍA, PROMESAS Y PIPELINES\n// ============================================================================\ntest('🟢 RETO 5: Asincronía, Async/Await y Pipelines Resilientes', async (t) => {\n  await t.test('5.1 Simula llamada a API exitosa y fallida', async () => {\n    const ok = await simularLlamadaApi({ ficha: 3314621 }, { debeFallar: false, latencia: 10 });\n    assert.equal(ok.status, 200);\n    assert.deepEqual(ok.data, { ficha: 3314621 });\n\n    await assert.rejects(\n      async () => await simularLlamadaApi(null, { debeFallar: true, latencia: 10 }),\n      { message: \"Error 500: Fallo de conexión con el servidor SENA\" }\n    );\n  });\n\n  await t.test('5.2 Ejecuta pipeline seguro capturando errores y entregando fallback', async () => {\n    const exito = await ejecutarPipelineSeguro(() => simularLlamadaApi([\"A\", \"B\"], { latencia: 10 }), []);\n    assert.deepEqual(exito, { exito: true, datos: [\"A\", \"B\"], error: null });\n\n    const fallo = await ejecutarPipelineSeguro(\n      () => simularLlamadaApi(null, { debeFallar: true, latencia: 10 }),\n      [\"Dato Por Defecto\"]\n    );\n    assert.deepEqual(fallo, {\n      exito: false,\n      datos: [\"Dato Por Defecto\"],\n      error: \"Error 500: Fallo de conexión con el servidor SENA\"\n    });\n  });\n\n  await t.test('5.3 Sincroniza múltiples promesas separando exitosas y fallidas (Promise.allSettled)', async () => {\n    const promesas = [\n      Promise.resolve(\"Usuarios Cargados\"),\n      Promise.reject(new Error(\"Fallo Servicio Pagos\")),\n      Promise.resolve(\"Inventario Listo\")\n    ];\n    const reporte = await sincronizarMultiplesFuentes(promesas);\n\n    assert.deepEqual(reporte, {\n      exitosos: [\"Usuarios Cargados\", \"Inventario Listo\"],\n      fallidos: [\"Fallo Servicio Pagos\"]\n    });\n  });\n});\n");
+      testFolder.file("validador-cli.js", "#!/usr/bin/env node\n\n/**\n * ============================================================================\n * VALIDADOR INTERACTIVO EN CONSOLA PARA APRENDICES ADSO - FICHA 3314621\n * Centro Agroempresarial y Desarrollo Pecuario del Huila - Garzón\n * ============================================================================\n */\n\nimport { spawn } from 'node:child_process';\nimport readline from 'node:readline';\n\nconst colors = {\n  reset: \"\\x1b[0m\",\n  bright: \"\\x1b[1m\",\n  dim: \"\\x1b[2m\",\n  green: \"\\x1b[32m\",\n  greenBg: \"\\x1b[42m\\x1b[30m\",\n  red: \"\\x1b[31m\",\n  yellow: \"\\x1b[33m\",\n  blue: \"\\x1b[34m\",\n  cyan: \"\\x1b[36m\",\n  white: \"\\x1b[37m\"\n};\n\nconsole.clear();\nconsole.log(`${colors.greenBg}   S E N A   ·   F I C H A   3 3 1 4 6 2 1   ${colors.reset}`);\nconsole.log(`${colors.bright}${colors.cyan}Validador Automático de Retos: JavaScript Moderno ➔ React + Vite${colors.reset}`);\nconsole.log(`${colors.dim}Centro Agroempresarial y Desarrollo Pecuario del Huila (CADPH Garzón)${colors.reset}\\n`);\n\nconst child = spawn('node', ['--test', 'test/validador.test.js'], {\n  stdio: ['inherit', 'pipe', 'pipe']\n});\n\nlet passedTests = 0;\nlet failedTests = 0;\n\nconst rlOut = readline.createInterface({ input: child.stdout });\nconst rlErr = readline.createInterface({ input: child.stderr });\n\nrlOut.on('line', (line) => {\n  if (line.includes('ok ') && line.includes('RETO')) {\n    console.log(`\\n${colors.bright}${colors.green}✔ ${line.trim()}${colors.reset}`);\n  } else if (line.includes('ok ') && !line.includes('RETO')) {\n    passedTests++;\n    const testName = line.replace(/ok \\d+ - /, '').trim();\n    console.log(`  ${colors.green}✔${colors.reset} ${colors.dim}${testName}${colors.reset}`);\n  } else if (line.includes('not ok ')) {\n    failedTests++;\n    const testName = line.replace(/not ok \\d+ - /, '').trim();\n    console.log(`  ${colors.red}✖ ${testName}${colors.reset}`);\n  }\n});\n\nrlErr.on('line', (line) => {\n  console.error(`${colors.red}${line}${colors.reset}`);\n});\n\nchild.on('close', (code) => {\n  console.log(`\\n${colors.dim}-------------------------------------------------------${colors.reset}`);\n  if (code === 0) {\n    console.log(`${colors.bright}${colors.green}🎉 ¡FELICITACIONES! Todos los retos pasaron satisfactoriamente.${colors.reset}`);\n    console.log(`${colors.yellow}⭐ Tu código está listo para ser sustentado y subido a tu repositorio de evidencias.${colors.reset}`);\n    console.log(`${colors.dim}Siguiente paso: git add . && git commit -m \"feat: completar retos js moderno ficha 3314621\" && git push${colors.reset}\\n`);\n  } else {\n    console.log(`${colors.bright}${colors.red}⚠️ Hay pruebas que aún no pasan.${colors.reset}`);\n    console.log(`${colors.yellow}Revisa los mensajes anteriores y verifica tus archivos en la carpeta /retos${colors.reset}\\n`);\n  }\n});\n");
 
       const blob = await zip.generateAsync({ type: "blob" });
       const link = document.createElement("a");
@@ -3803,8 +3780,8 @@ export async function sincronizarMultiplesFuentes(promesas) {
             header.appendChild(rightContainer);
           }
 
-          // 2. Agregar footer de navegación al final de la tarjeta
-          if (!cardContainer.querySelector('.slide-footer-nav')) {
+          // 2. Agregar footer de navegación al final de la tarjeta (para slides > 10 que no tienen footer manual)
+          if (slideId > 10 && !cardContainer.querySelector('.slide-footer-nav')) {
             const footer = document.createElement('div');
             footer.className = 'slide-footer-nav mt-8 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs';
             footer.innerHTML = `
@@ -3817,9 +3794,9 @@ export async function sincronizarMultiplesFuentes(promesas) {
                   <i data-lucide="chevron-left" class="w-4 h-4"></i>
                   <span>Anterior</span>
                 </button>
-                <button onclick="irDiapositiva(${slideId < 15 ? slideId + 1 : 1})" class="flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#39A900] hover:bg-emerald-700 text-white font-bold transition shadow-xs cursor-pointer">
-                  <span>${slideId < 15 ? 'Siguiente Lección' : 'Volver al Inicio'}</span>
-                  <i data-lucide="${slideId < 15 ? 'chevron-right' : 'home'}" class="w-4 h-4"></i>
+                <button onclick="irDiapositiva(${slideId < totalSlides ? slideId + 1 : 1})" class="flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-[#39A900] hover:bg-emerald-700 text-white font-bold transition shadow-xs cursor-pointer">
+                  <span>${slideId < totalSlides ? 'Siguiente Lección' : 'Volver al Inicio'}</span>
+                  <i data-lucide="${slideId < totalSlides ? 'chevron-right' : 'home'}" class="w-4 h-4"></i>
                 </button>
               </div>
             `;

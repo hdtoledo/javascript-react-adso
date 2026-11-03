@@ -1,31 +1,26 @@
 /**
+ * ============================================================================
+ * SENA CADPH Garzón - Centro Agroempresarial y Desarrollo Pecuario del Huila
+ * Programa: ADSO Ficha 3314621
  * RETO 2: Inmutabilidad con Spread Operator (...)
- * ADSO Ficha 3314621 - CADPH Garzón
+ * ============================================================================
  */
 
 export function agregarAlCarritoInmutable(carritoOriginal, nuevoProducto) {
-  // TODO: Retorna un NUEVO arreglo con nuevoProducto agregado al final sin usar .push()
-  return [...carritoOriginal, nuevoProducto];
+  // TODO 2.1: Retorna un NUEVO arreglo con 'nuevoProducto' agregado al final SIN usar .push()
 }
 
 export function actualizarPerfilInmutable(estadoActual, cambios) {
-  // TODO: Retorna un nuevo objeto combinando estadoActual y cambios sin mutar
-  return {
-    ...estadoActual,
-    ...cambios,
-    configuracion: {
-      ...(estadoActual?.configuracion || {}),
-      ...(cambios?.configuracion || {})
-    }
-  };
+  // TODO 2.2: Retorna un NUEVO objeto combinando estadoActual y cambios sin mutar el original.
+  // Importante: Asegúrate también de clonar profundamente el sub-objeto 'configuracion':
+  // configuracion: { ...(estadoActual?.configuracion || {}), ...(cambios?.configuracion || {}) }
 }
 
 export function eliminarItemInmutable(items, idEliminar) {
-  // TODO: Retorna un nuevo arreglo sin el item con ese id
-  return items.filter(item => item.id !== idEliminar);
+  // TODO 2.3: Retorna un nuevo arreglo sin el elemento cuyo 'id' sea igual a 'idEliminar' (usa .filter)
 }
 
 export function actualizarCantidadItem(items, id, nuevaCantidad) {
-  // TODO: Retorna un nuevo arreglo actualizando únicamente la cantidad del item con ese id
-  return items.map(item => item.id === id ? { ...item, cantidad: nuevaCantidad } : item);
+  // TODO 2.4: Retorna un nuevo arreglo actualizando únicamente la propiedad 'cantidad'
+  // del item cuyo 'id' coincida (usa .map y spread { ...item, cantidad: nuevaCantidad })
 }

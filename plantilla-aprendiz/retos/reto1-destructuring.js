@@ -7,33 +7,28 @@
  */
 
 export function procesarPerfilUsuario(usuario) {
-  // TODO: Usa desestructuración limpia para extraer:
-  // - name renombrado a 'nombreCompleto'
-  // - role renombrado a 'cargo' (si no viene, asignar por defecto "Aprendiz ADSO")
-  // - email extraído de contacto.email (si no existe, "sin-correo@sena.edu.co")
-  // - active renombrado a 'activo' (por defecto true)
-  
-  // Tu código aquí:
-  const {
-    name: nombreCompleto,
-    role: cargo = "Aprendiz ADSO",
-    contacto: { email: correo = "sin-correo@sena.edu.co" } = {},
-    active: activo = true,
-  } = usuario || {};
-
-  return { nombreCompleto, cargo, correo, activo };
+  // TODO 1.1: Usa desestructuración limpia sobre 'usuario' (maneja usuario || {} por seguridad) para extraer:
+  // - 'name' renombrado a 'nombreCompleto'
+  // - 'role' renombrado a 'cargo' (si no viene, asignar por defecto "Aprendiz ADSO")
+  // - 'email' extraído de 'contacto.email' renombrado a 'correo' (si no existe, "sin-correo@sena.edu.co")
+  // - 'active' renombrado a 'activo' (por defecto true)
+  // Retorna: { nombreCompleto, cargo, correo, activo }
 }
 
-export function formatearTarjetaProducto({ id, titulo, precio = 0, stock = 0, categoria = "General" } = {}) {
-  // TODO: Retorna un string con formato exacto:
+export function formatearTarjetaProducto(props = {}) {
+  // TODO 1.2: Desestructura { id, titulo, precio = 0, stock = 0, categoria = "General" }
+  // Retorna un string con el formato exacto:
   // "[#ID] TITULO - $PRECIO (Stock: STOCK unid.) - Categoria: CATEGORIA"
-  return `[#${id}] ${titulo} - $${precio} (Stock: ${stock} unid.) - Categoria: ${categoria}`;
 }
 
 export function desempaquetarTupla(tuplaEstado) {
-  // TODO: Usa desestructuración de arreglos y operador rest (...)
+  // TODO 1.3: Usa desestructuración de arreglos y el operador rest (...)
   // para obtener el primer elemento como 'principal', el segundo como 'secundario'
   // y todos los demás en un arreglo llamado 'resto'.
-  const [principal, secundario, ...resto] = tuplaEstado || [];
-  return { principal, secundario, resto };
+  // Retorna: { principal, secundario, resto }
+}
+
+export function normalizarPerfil(aprendiz = {}) {
+  // TODO 1.4 (Opcional Lección 03): Desestructura { nombre, correo: email, ficha = 3314621, ...habilidades }
+  // Retorna: { nombre, email, ficha, habilidades }
 }
