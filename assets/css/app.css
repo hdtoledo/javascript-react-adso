@@ -1,0 +1,82 @@
+/* Laboratorio Interactivo React · ADSO 3314621 — estilos complementarios a Tailwind */
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
+code, pre, textarea, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.slide-view { animation: fadeIn 0.18s ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-view, .step-anim, .toast { animation: none !important; }
+  * { transition-duration: 0ms !important; }
+}
+
+/* ---------- Bloques de código con resaltado ---------- */
+.code-pre { margin: 0; padding: 12px 0; overflow-x: auto; font-size: 12px; line-height: 1.65; color: #e2e8f0; tab-size: 2; }
+@media (min-width: 640px) { .code-pre { font-size: 13px; } }
+.code-line { display: block; padding: 0 16px 0 0; white-space: pre; min-height: 1.65em; }
+.code-line.hl { background: rgba(57, 169, 0, 0.18); box-shadow: inset 3px 0 #39A900; }
+.code-line .ln { display: inline-block; width: 2.6em; padding-right: 1em; text-align: right; color: #475569; user-select: none; }
+.code-line.hl .ln { color: #86efac; }
+.tk-c { color: #64748b; font-style: italic; }
+.tk-s { color: #fcd34d; }
+.tk-k { color: #c4b5fd; }
+.tk-t { color: #6ee7b7; }
+.tk-p { color: #fbbf24; }
+.tk-h { color: #7dd3fc; }
+.tk-n { color: #fda4af; }
+.tk-o { color: #94a3b8; }
+
+/* ---------- Editor ---------- */
+.editor-area { tab-size: 2; white-space: pre; overflow-wrap: normal; overflow-x: auto; }
+.editor-area::selection { background: rgba(57, 169, 0, 0.35); }
+
+/* ---------- Contenido HTML de las lecciones ---------- */
+.prose-lab { line-height: 1.7; }
+.prose-lab p + p { margin-top: .55rem; }
+.prose-lab ul { list-style: none; padding: 0; margin: .5rem 0; }
+.prose-lab ul li { position: relative; padding-left: 1.1rem; margin: .3rem 0; }
+.prose-lab ul li::before { content: '▸'; position: absolute; left: 0; color: #39A900; font-weight: 800; }
+.prose-lab ol { padding-left: 1.2rem; list-style: decimal; margin: .5rem 0; }
+.prose-lab ol li { margin: .3rem 0; }
+.prose-lab code, .inline-code code {
+  background: rgba(226, 232, 240, .8); color: #0f172a; padding: 1px 6px; border-radius: 6px;
+  font-size: .86em; font-weight: 600; overflow-wrap: anywhere;
+}
+.prose-lab strong { color: #0f172a; }
+.prose-lab table { width: 100%; border-collapse: collapse; font-size: 12px; margin: .6rem 0; }
+.prose-lab th { text-align: left; background: #f1f5f9; color: #0F3647; font-weight: 800; }
+.prose-lab th, .prose-lab td { border: 1px solid #e2e8f0; padding: 6px 8px; vertical-align: top; }
+.prose-lab kbd, kbd {
+  font-family: 'JetBrains Mono', monospace; font-size: .8em; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+  border: 1px solid #cbd5e1; border-bottom-width: 2px; background: #fff; color: #334155;
+}
+.table-scroll { overflow-x: auto; }
+
+/* ---------- Terminal ---------- */
+.term-out { font-size: 12px; line-height: 1.6; }
+@media (min-width: 640px) { .term-out { font-size: 13px; } }
+.term-out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; }
+.term-caret { display: inline-block; width: 8px; height: 1.05em; background: #39A900; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Árbol del explorador ---------- */
+.tree-btn { width: 100%; text-align: left; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #334155; transition: background-color .15s ease; }
+.tree-btn:hover { background: #f1f5f9; }
+.tree-btn.active { background: #EAF6E5; color: #1f5e00; font-weight: 700; }
+
+/* ---------- Virtual DOM ---------- */
+.vnode { border: 1px solid #e2e8f0; border-radius: 10px; padding: 4px 8px; margin: 4px 0 4px 14px; background: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; transition: background-color .3s ease, border-color .3s ease; }
+.vnode.root { margin-left: 0; }
+.vnode.nuevo { background: #dcfce7; border-color: #22c55e; }
+.vnode.cambio { background: #fef3c7; border-color: #f59e0b; }
+.vnode.eliminado { background: #fee2e2; border-color: #ef4444; text-decoration: line-through; opacity: .75; }
+
+/* ---------- Toasts ---------- */
+.toast { animation: toastIn .22s ease-out; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.step-anim { animation: fadeIn .2s ease-out; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

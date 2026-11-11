@@ -1,22 +1,25 @@
 {
-  "name": "adso-3314621-javascript-react-prep",
-  "version": "1.0.0",
-  "description": "JavaScript Moderno (ES6+) hacia React + Vite - SENA Ficha 3314621 CADPH Garzón",
-  "main": "index.js",
+  "name": "adso-3314621-react-vite-lab",
+  "version": "2.0.0",
+  "description": "Laboratorio interactivo: React desde cero con Vite - SENA Ficha 3314621 CADPH Garzón",
+  "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/validador.test.js",
-    "test:watch": "node --test --watch test/validador.test.js",
-    "validate": "node test/validador-cli.js"
+    "start": "npx --yes serve@14.2.4 . -l 5500",
+    "test": "node --test test/curso.test.js",
+    "test:watch": "node --test --watch test/curso.test.js"
   },
   "keywords": [
     "sena",
     "adso",
-    "javascript",
     "react",
-    "es6",
-    "node"
+    "vite",
+    "jsx",
+    "hooks"
   ],
   "author": "Instructor ADSO - Ficha 3314621",
-  "license": "MIT"
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  }
 }

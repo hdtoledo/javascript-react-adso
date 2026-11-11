@@ -1,4 +1,4 @@
-name: Desplegar Presentacion SENA ADSO en GitHub Pages
+name: Desplegar Laboratorio React + Vite (SENA ADSO) en GitHub Pages
 
 on:
   push:
@@ -24,12 +24,12 @@ jobs:
       - name: Checkout del Repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Node.js para Pruebas Unitarias
+      - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      - name: Validar Pruebas de Aula (Node.js Test Runner)
+      - name: Validar integridad del contenido del curso (node:test)
         run: |
           npm test
 
