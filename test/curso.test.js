@@ -15,13 +15,15 @@ const scriptsCurso = [...html.matchAll(/<script src="(assets\/js\/curso\/[^"]+)"
 function cargarCurso() {
   const contexto = { window: {} };
   vm.createContext(contexto);
-  for (const archivo of scriptsCurso) {
+  for (const archivo of ['assets/js/sesiones.js', ...scriptsCurso]) {
     vm.runInContext(fs.readFileSync(path.join(raiz, archivo), 'utf8'), contexto, { filename: archivo });
   }
-  return contexto.window.CURSO_MODULOS;
+  return contexto.window;
 }
 
-const modulos = cargarCurso();
+const ventana = cargarCurso();
+const modulos = ventana.CURSO_MODULOS;
+const sesiones = ventana.CURSO_SESIONES;
 const ejercicios = modulos.flatMap((m) => (m.lab && m.lab.ejercicios) || []);
 const widgets = modulos.flatMap((m) => [...m.slides.flatMap((s) => s.widgets || []), ...((m.lab && m.lab.widgets) || [])]);
 
@@ -40,6 +42,31 @@ test('los módulos tienen numeración consecutiva y campos obligatorios', () => 
     for (const campo of ['id', 'titulo', 'corto', 'icono', 'color', 'descripcion']) assert.ok(m[campo], `Módulo ${m.num}: falta ${campo}`);
     assert.ok(m.slides.length >= 3, `Módulo ${m.num}: debe tener al menos 3 slides de teoría`);
     assert.ok(m.lab, `Módulo ${m.num}: debe tener laboratorio o reto`);
+  }
+});
+
+test('las sesiones están completas y cada módulo pertenece a una sesión existente', () => {
+  assert.ok(sesiones.length >= 2, 'Se esperaban al menos 2 sesiones');
+  const ids = sesiones.map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length, 'IDs de sesión repetidos');
+  for (const se of sesiones) {
+    for (const campo of ['id', 'orden', 'titulo', 'corto', 'marca', 'unidad', 'nivel', 'icono', 'lema', 'comoUsar']) assert.ok(se[campo], `Sesión ${se.id}: falta ${campo}`);
+    assert.ok(se.cierre && se.cierre.titulo && se.cierre.evidencia.length && se.cierre.siguiente.length, `Sesión ${se.id}: cierre incompleto`);
+    assert.ok(modulos.some((m) => (m.sesion || 'react') === se.id), `Sesión ${se.id}: no tiene módulos`);
+  }
+  for (const m of modulos) assert.ok(ids.includes(m.sesion || 'react'), `Módulo ${m.num}: sesión desconocida "${m.sesion}"`);
+});
+
+test('las lecciones publicadas coinciden con el plan de su sesión', () => {
+  for (const se of sesiones.filter((x) => x.plan)) {
+    const planIds = se.plan.map((p) => p.id);
+    assert.equal(new Set(planIds).size, planIds.length, `${se.id}: ids de plan repetidos`);
+    for (const p of se.plan) for (const campo of ['titulo', 'resumen', 'temas', 'entregable']) assert.ok(p[campo], `${p.id}: falta ${campo}`);
+    const mods = modulos.filter((m) => m.sesion === se.id);
+    for (const m of mods) assert.ok(planIds.includes(m.leccion), `Módulo ${m.num}: leccion "${m.leccion}" no está en el plan`);
+    // El orden de publicación debe respetar el orden del plan
+    const orden = mods.sort((a, b) => a.num - b.num).map((m) => planIds.indexOf(m.leccion));
+    assert.equal(orden.join(','), [...orden].sort((a, b) => a - b).join(','), `${se.id}: las lecciones publicadas están desordenadas`);
   }
 });
 

@@ -2,6 +2,15 @@
 body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: hidden; }
 code, pre, textarea, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
+/* Foco visible para teclado (también sobre fondos oscuros) */
+#app-main:focus { outline: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 3px solid #39A900; outline-offset: 2px; }
+.bg-slate-900 :focus-visible, .bg-\[\#0B192C\] :focus-visible { outline-color: #86efac; }
+
+/* Vista hub: se ocultan los controles que solo aplican dentro de una sesión */
+body[data-vista="hub"] [data-solo-sesion] { display: none !important; }
+body[data-ejercicios="0"] [data-solo-ejercicios] { display: none !important; }
+
 .slide-view { animation: fadeIn 0.18s ease-out; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }

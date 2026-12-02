@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>React desde cero con Vite · Laboratorio Interactivo · ADSO 3314621</title>
-  <meta name="description" content="Laboratorio interactivo SENA ADSO 3314621: aprende React con Vite paso a paso. Instalación, estructura de directorios, JSX, componentes, props, estado, efectos y buenas prácticas con retos validados en vivo." />
+  <title>Curso de React y MERN · Laboratorio Interactivo · ADSO 3314621</title>
+  <meta name="description" content="Curso interactivo SENA ADSO 3314621 en dos sesiones: introducción a React con retos validados en vivo y un proyecto fullstack MERN (MongoDB, Express, React, Node) con landing, login, registro, recuperación de contraseña y panel administrativo." />
   <meta name="theme-color" content="#0B192C" />
   <link rel="icon" href="assets/sena-logo.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
         <span class="font-semibold text-white truncate">CADPH Garzón · Regional Huila</span>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 text-[11px] text-slate-300 shrink-0">
-        <a href="#/slide/1" class="text-emerald-400 hover:underline font-bold">← Dashboard</a>
+        <a href="#/" class="text-emerald-400 hover:underline font-bold">← Todas las sesiones</a>
         <span class="hidden sm:inline">•</span>
         <span class="text-emerald-400 font-bold hidden sm:inline">Ficha ADSO 3314621</span>
       </div>
@@ -33,38 +34,38 @@
   <!-- Barra de Navegación de la Presentación -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
-      <button type="button" onclick="App.ir(1)" class="flex items-center gap-2 text-left group min-w-0" aria-label="Ir a la portada">
+      <button type="button" onclick="App.hub()" class="flex items-center gap-2 text-left group min-w-0" aria-label="Ir al inicio del curso">
         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#39A900] text-white font-extrabold flex items-center justify-center text-base sm:text-lg shadow-sm group-hover:bg-[#2D8200] transition-colors shrink-0">⚛</div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-xs sm:text-sm tracking-tight text-slate-900 truncate">LABORATORIO INTERACTIVO REACT</span>
+            <span id="brand-title" class="font-extrabold text-xs sm:text-sm tracking-tight text-slate-900 truncate">CURSO DE REACT · ADSO</span>
             <span class="hidden md:inline-block px-1.5 py-0.5 rounded bg-[#EAF6E5] text-[#2D8200] font-bold text-[10px] shrink-0">ADSO 3314621</span>
           </div>
-          <p class="text-[11px] text-slate-500 hidden lg:block truncate">React desde cero con Vite: instalación, directorios, componentes, estado y buenas prácticas</p>
+          <p id="brand-sub" class="text-[11px] text-slate-500 hidden lg:block truncate">Dos sesiones: introducción a React y proyecto fullstack MERN</p>
         </div>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs">
+        <div data-solo-sesion class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs">
           <span aria-hidden="true">⏱️</span>
           <span id="timer-display" class="font-mono font-bold text-slate-800">00:00</span>
           <button type="button" onclick="App.toggleTimer()" id="timer-btn" class="px-2 py-0.5 rounded bg-white hover:bg-emerald-50 text-emerald-700 font-bold border border-slate-200 transition-colors">Iniciar</button>
           <button type="button" onclick="App.resetTimer()" class="text-slate-400 hover:text-slate-700 px-1" title="Reiniciar cronómetro" aria-label="Reiniciar cronómetro">↺</button>
         </div>
 
-        <button type="button" onclick="App.soluciones()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition-colors" title="Abrir soluciones explicadas">
+        <button type="button" data-solo-sesion data-solo-ejercicios onclick="App.soluciones()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition-colors" title="Abrir soluciones explicadas">
           <span aria-hidden="true">📘</span><span>Soluciones</span>
         </button>
 
-        <button type="button" onclick="App.indice()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#EAF6E5] hover:bg-emerald-100 border border-[#39A900]/30 text-[#2D8200] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition-colors" title="Ver progreso de los retos">
+        <button type="button" data-solo-sesion onclick="App.indice()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#EAF6E5] hover:bg-emerald-100 border border-[#39A900]/30 text-[#2D8200] text-[11px] sm:text-xs font-extrabold flex items-center gap-1 transition-colors" title="Ver progreso de los retos">
           <span aria-hidden="true">🏆</span><span id="global-score-badge">0 / 0</span>
         </button>
 
-        <button type="button" onclick="App.indice()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 flex items-center gap-1 transition-colors" title="Abrir índice de diapositivas" aria-label="Abrir índice de diapositivas">
+        <button type="button" data-solo-sesion onclick="App.indice()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-200 flex items-center gap-1 transition-colors" title="Abrir índice de diapositivas" aria-label="Abrir índice de diapositivas">
           <span aria-hidden="true">☰</span><span class="hidden sm:inline">Índice</span>
         </button>
 
-        <div class="hidden sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <div data-solo-sesion class="hidden sm:flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
           <button type="button" onclick="App.prev()" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 flex items-center justify-center transition-colors" title="Anterior (←)" aria-label="Slide anterior">‹</button>
           <span class="slide-counter-display px-2 font-mono text-xs font-extrabold text-slate-800">1 / 1</span>
           <button type="button" onclick="App.next()" class="w-7 h-7 rounded-lg bg-[#39A900] hover:bg-[#2D8200] text-white font-bold text-xs flex items-center justify-center shadow-sm transition-colors" title="Siguiente (→)" aria-label="Slide siguiente">›</button>
@@ -97,12 +98,12 @@
   </main>
 
   <!-- Barra Inferior Fija para Móviles -->
-  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 flex items-center justify-between gap-2 shadow-lg" aria-label="Navegación de slides">
+  <nav data-solo-sesion class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 flex items-center justify-between gap-2 shadow-lg" aria-label="Navegación de slides">
     <button type="button" onclick="App.prev()" class="px-3 py-2 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-800 font-bold text-xs border border-slate-200">‹ Ant.</button>
     <button type="button" onclick="App.indice()" class="px-2.5 py-1.5 rounded-xl bg-[#EAF6E5] text-[#2D8200] font-extrabold text-xs flex items-center gap-1 border border-[#39A900]/30">
       <span aria-hidden="true">☰</span><span class="slide-counter-display font-mono">1 / 1</span>
     </button>
-    <button type="button" onclick="App.soluciones()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs border border-amber-300">📘 Soluciones</button>
+    <button type="button" data-solo-ejercicios onclick="App.soluciones()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 font-extrabold text-xs border border-amber-300">📘 Soluciones</button>
     <button type="button" onclick="App.next()" class="px-3 py-2 rounded-xl bg-[#39A900] active:bg-[#2D8200] text-white font-bold text-xs shadow-sm">Sig. ›</button>
   </nav>
 
@@ -124,6 +125,7 @@
   <div id="toast-region" class="fixed z-[60] bottom-20 sm:bottom-6 right-3 sm:right-6 left-3 sm:left-auto flex flex-col items-end gap-2 pointer-events-none" aria-live="polite"></div>
 
   <!-- Contenido del curso (un archivo por módulo) -->
+  <script src="assets/js/sesiones.js"></script>
   <script src="assets/js/curso/modulo-01-fundamentos.js"></script>
   <script src="assets/js/curso/modulo-02-vite.js"></script>
   <script src="assets/js/curso/modulo-03-estructura.js"></script>
@@ -133,6 +135,9 @@
   <script src="assets/js/curso/modulo-07-estado.js"></script>
   <script src="assets/js/curso/modulo-08-efectos.js"></script>
   <script src="assets/js/curso/modulo-09-buenas-practicas.js"></script>
+  <script src="assets/js/curso/mern-01-arquitectura.js"></script>
+  <script src="assets/js/curso/mern-02-backend-base.js"></script>
+  <script src="assets/js/curso/mern-03-frontend-landing.js"></script>
   <!-- Motor de la presentación -->
   <script src="assets/js/app.js"></script>
 </body>

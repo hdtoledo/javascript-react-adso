@@ -9,7 +9,20 @@
 ## 🎯 Objetivo pedagógico
 Que el aprendiz construya interfaces con **React** usando **Vite** entendiendo cada paso: desde instalar el entorno hasta aplicar buenas prácticas profesionales. Cada tema se explica en **slides paso a paso**, se experimenta en un **playground de React en vivo** y se evalúa con **retos validados automáticamente**.
 
-## 🗺️ Ruta de aprendizaje (56 slides)
+## 🧭 Sesiones del curso
+
+El sitio abre en un **hub** con dos sesiones encadenadas (`assets/js/sesiones.js`):
+
+| Sesión | Contenido | Estado |
+|---|---|---|
+| 1 · Introducción a React y conceptos | Los 9 módulos descritos abajo (retos con validación automática) | Completa |
+| 2 · Proyecto fullstack MERN | Proyecto «Café Origen Huila»: landing, registro, login, recuperar contraseña y panel admin con CRUD | Lecciones 1-3 publicadas; 4-10 en el plan |
+
+**Plan de la sesión 2** (cada lección entrega una pieza integrada front + back): 1 Idea y arquitectura · 2 Backend base (Express, Mongoose, Zod, errores) · 3 Frontend y landing (Vite, Tailwind, Lucide) · 4 Registro · 5 Login y sesión (JWT en cookie httpOnly, Zustand, rutas protegidas) · 6 Recuperar contraseña · 7 API de productos con roles · 8 Panel administrativo · 9 Seguridad y calidad · 10 Despliegue.
+
+**Publicar una lección nueva:** crea `assets/js/curso/mern-NN-*.js` con `sesion: 'mern'`, `leccion: 'mern-NN'` (id del plan) y `num` consecutivo, agrega el `<script>` en `index.html` y ejecuta `npm test`. Mientras no exista el módulo, el aprendiz ve la lección como «se publica en la sesión de clase». Los enlaces antiguos `#/slide/N` siguen apuntando a la sesión 1; las nuevas rutas son `#/s/<sesion>/<n>`.
+
+## 🗺️ Ruta de aprendizaje de la sesión 1 (56 slides)
 
 | # | Módulo | Contenido | Evaluación |
 |---|--------|-----------|------------|
